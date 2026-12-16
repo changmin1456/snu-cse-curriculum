@@ -1,0 +1,1270 @@
+:root {
+  --text: #212529;
+  --muted: #626b76;
+  --line: #e3e6ea;
+  --background: #f4f5f7;
+  --surface: #ffffff;
+  --primary: #1b6fd0;
+  --primary-soft: #e8f2fe;
+  --credit-total: #257de0;
+  --credit-major: #00b894;
+  --credit-major-required: #6a4ce2;
+  --credit-major-elective: #f2a600;
+  --credit-general: #ee7fac;
+  --bar-empty: #e6e8eb;
+  --good: #1c7566;
+  --good-soft: #e3f4f1;
+  --bad: #a63a22;
+  --bad-soft: #fbebe6;
+
+  color-scheme: light;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.35rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+button,
+input,
+select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  min-height: 17px;
+  height: 17px;
+  margin: 0;
+  vertical-align: -3px;
+}
+
+:focus-visible {
+  outline: 3px solid #6aa5d8;
+  outline-offset: 1px;
+}
+
+.primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+}
+
+.text-button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+
+/* 머리말과 탭 */
+
+.site-header,
+.overview,
+.tabs,
+main,
+.error {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  padding: 24px 0 16px;
+}
+
+.site-header p,
+.section-title p {
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  flex: none;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+main {
+  padding: 24px 0 64px;
+}
+
+.section-title {
+  margin-bottom: 16px;
+}
+
+
+.section-title.with-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+
+/* 이수 현황 */
+
+body[data-tab="graduation"] .overview,
+body[data-tab="planner"] .overview {
+  display: none;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.overview div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.overview dt {
+  font-weight: 600;
+}
+
+.overview dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.overview dd strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.overview progress {
+  grid-column: 1 / -1;
+}
+
+
+/* 이수 과목 */
+
+.upload-status:not(:empty) {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.add-course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px 230px 104px 72px;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.add-course label,
+.recommend-form label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+.add-course input,
+.add-course select,
+.add-course button {
+  width: 100%;
+  height: 44px;
+}
+
+.recommend-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.recommend-form label {
+  flex: 1 1 220px;
+}
+
+.course-list {
+  padding: 0;
+  overflow: hidden;
+}
+
+.course-list.is-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.empty-guide {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 64px 20px;
+  text-align: center;
+}
+
+.empty-guide h3 {
+  font-size: 1.2rem;
+}
+
+.empty-guide p,
+.empty-guide small {
+  color: var(--muted);
+}
+
+.empty-guide .actions {
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-left: 4px;
+  color: var(--muted);
+}
+
+dialog {
+  width: min(400px, 100% - 32px);
+  padding: 24px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(20 26 34 / 45%);
+}
+
+dialog p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+
+dialog .actions {
+  justify-content: flex-end;
+}
+
+.danger {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: white;
+}
+
+.table-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+}
+
+.empty {
+  padding: 28px;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* 졸업 요건 */
+
+.verdict {
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.verdict.is-met {
+  color: var(--good);
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.summary-card h3 {
+  font-weight: 600;
+}
+
+.summary-card .amount,
+.summary-card .remaining {
+  color: var(--muted);
+}
+
+.summary-card .amount strong {
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.summary-card .remaining {
+  font-size: 0.9rem;
+}
+
+.gpa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 14px 4px 0;
+  font-size: 0.9rem;
+}
+
+.gpa-row div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gpa-row dt,
+.gpa-row dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.gpa-row strong {
+  color: var(--text);
+}
+
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+}
+
+.badge {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eceef1;
+  color: #4d5661;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge.met {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.badge.check {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.details {
+  margin-top: 20px;
+}
+
+.details-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.filter {
+  display: flex;
+}
+
+.filter button {
+  min-height: 34px;
+  padding: 3px 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.filter button:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.filter button:last-child {
+  margin-left: -1px;
+  border-radius: 0 8px 8px 0;
+}
+
+.filter button[aria-pressed="true"] {
+  background: #eceef1;
+  color: var(--text);
+  font-weight: 600;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.group {
+  border-top: 1px solid var(--line);
+}
+
+.group > summary {
+  padding: 14px 0;
+  font-weight: 600;
+}
+
+.group > summary small {
+  margin-left: 8px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.requirement {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.requirement-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.requirement-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.requirement-amount {
+  flex: none;
+}
+
+.requirement p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.requirement .option-rule {
+  color: var(--text);
+}
+
+.manual-check {
+  justify-self: start;
+  font-size: 0.95rem;
+}
+
+.course-disclosure > summary {
+  width: fit-content;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.course-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.course-names li {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--background);
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bar-empty);
+  overflow: hidden;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--bar-empty);
+}
+
+progress::-webkit-progress-value {
+  background: var(--credit-color);
+}
+
+progress::-moz-progress-bar {
+  background: var(--credit-color);
+}
+
+
+/* 학점 종류마다 어느 화면에서나 같은 색을 쓴다. */
+
+[data-credit="total"] {
+  --credit-color: var(--credit-total);
+}
+
+[data-credit="major"] {
+  --credit-color: var(--credit-major);
+}
+
+[data-credit="major-required"] {
+  --credit-color: var(--credit-major-required);
+}
+
+[data-credit="major-elective"] {
+  --credit-color: var(--credit-major-elective);
+}
+
+[data-credit="general"] {
+  --credit-color: var(--credit-general);
+}
+
+.warnings {
+  margin: 14px 0 0;
+  padding: 12px 12px 12px 32px;
+  border-radius: 8px;
+  background: #fff5d9;
+}
+
+.notices {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notices ul {
+  padding-left: 20px;
+}
+
+
+/* 선수 관계 그래프 */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.legend .line {
+  display: inline-block;
+  width: 28px;
+  margin-right: 4px;
+  border-top: 2px solid var(--primary);
+  vertical-align: middle;
+}
+
+.legend .line.suggested {
+  border-top: 2px dashed #a3adb9;
+}
+
+.legend .box {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  vertical-align: -2px;
+}
+
+.box.done {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.box.planned {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.legend .legend-toggle {
+  margin-left: auto;
+}
+
+.graph {
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.graph svg {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  font-size: 12px;
+}
+
+.graph text {
+  text-anchor: middle;
+}
+
+.graph .column-title {
+  fill: var(--muted);
+  font-weight: 600;
+}
+
+.node {
+  cursor: pointer;
+}
+
+.node rect {
+  fill: var(--surface);
+  stroke: #c3cad3;
+}
+
+.node text {
+  fill: var(--text);
+}
+
+.node.done rect {
+  fill: var(--good-soft);
+  stroke: var(--good);
+}
+
+.node.planned rect {
+  fill: var(--primary-soft);
+  stroke: var(--primary);
+}
+
+.node:hover rect {
+  stroke: var(--primary);
+}
+
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible rect,
+.node.is-selected rect {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+
+.edge.suggested {
+  stroke: #a3adb9;
+  stroke-width: 1.3;
+  stroke-dasharray: 4 4;
+}
+
+.edge.suggested.is-related {
+  stroke: #5f6b79;
+}
+
+.has-selection .node:not(.is-related) {
+  opacity: 0.3;
+}
+
+.has-selection .edge:not(.is-related) {
+  opacity: 0.12;
+}
+
+.graph-detail {
+  margin-top: 12px;
+}
+
+.unlinked {
+  margin-top: 24px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.course-chip {
+  font-size: 0.9rem;
+}
+
+.course-chip.done {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.course-chip.planned,
+.course-chip.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+
+/* 졸업 미션 */
+
+.mission {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mission.is-complete {
+  border-color: var(--good);
+}
+
+.mission-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+
+.mission-head h3,
+#mission-result {
+  font-size: 1.2rem;
+}
+
+.mission.is-complete #mission-result {
+  color: var(--good);
+}
+
+.mission-project {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#mission-description {
+  color: var(--muted);
+}
+
+.mission-credits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 20px;
+  font-size: 0.85rem;
+}
+
+.mission-credits strong {
+  display: block;
+}
+
+.stacked-bar {
+  display: flex;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 5px;
+  background: var(--bar-empty);
+  overflow: hidden;
+}
+
+.stacked-bar .done {
+  background: var(--credit-color);
+}
+
+.stacked-bar .planned,
+.mission-legend .box.planned {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--credit-color) 0 2px,
+    color-mix(in srgb, var(--credit-color) 25%, white) 2px 5px
+  );
+}
+
+.mission-start {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  font-size: 0.9rem;
+}
+
+.mission-start .course-names li {
+  background: var(--good-soft);
+}
+
+.mission-legend,
+.mission-unknown ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission-legend .box {
+  --credit-color: var(--muted);
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -2px;
+}
+
+.mission-legend .box.done {
+  background: var(--credit-color);
+}
+
+.mission h4 {
+  margin: 0 0 8px;
+}
+
+.mission-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+.mission-item {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+.mission-item small {
+  display: block;
+  padding-left: 16px;
+}
+
+.mission-item small,
+.mission-item p {
+  color: var(--muted);
+}
+
+.mission-item p {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
+.mission-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 240px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.mission-courses button {
+  min-height: 32px;
+  padding: 2px 10px;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.mission-unknown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.mission-unknown p {
+  color: var(--muted);
+}
+
+.mission-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: white;
+  font-size: 0.92rem;
+}
+
+
+/* 수강 설계 */
+
+.planner {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.course-pool {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 24px);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.course-pool input {
+  width: 100%;
+}
+
+.course-pool .card-list {
+  overflow-y: auto;
+}
+
+.card-list {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.course-card {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: grab;
+}
+
+.course-card.is-planned {
+  flex-wrap: wrap;
+  border-color: var(--primary);
+}
+
+.planned-tag {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.issues {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--bad);
+  font-size: 0.85rem;
+}
+
+.course-card .issues:not(:empty) {
+  padding: 0 10px 8px;
+}
+
+.issues .note {
+  color: var(--muted);
+}
+
+.past-note {
+  margin-bottom: 8px;
+  color: var(--bad);
+  font-size: 0.85rem;
+}
+
+.course-card.is-selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.course-card button {
+  border: 0;
+  background: none;
+}
+
+.course-card .card-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.course-card small {
+  display: block;
+  color: var(--muted);
+}
+
+.foreign-toggle {
+  padding-right: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.custom-course form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.custom-course select {
+  width: 100%;
+}
+
+.custom-course summary {
+  cursor: pointer;
+  color: var(--primary);
+}
+
+.planner-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#max-credits {
+  width: 72px;
+}
+
+.semesters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.semester {
+  min-height: 130px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.semester.is-over,
+.course-pool.is-over {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.semester-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.semester-head .over-limit {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.place-here {
+  width: 100%;
+  margin-top: 8px;
+  border-style: dashed;
+  color: var(--primary);
+}
+
+
+/* AI 추천 */
+
+.recommendation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.recommendation button {
+  flex: none;
+}
+
+.recommend-message {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+
+@media (max-width: 760px) {
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-cards,
+  .mission-credits {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .requirement {
+    padding-left: 0;
+  }
+
+  .overview,
+  .card:not(.course-list) {
+    padding: 16px;
+  }
+
+  /* 첫 줄은 과목명과 학점, 둘째 줄은 이수 구분, 성적, 추가 버튼 */
+  .add-course {
+    grid-template-columns: minmax(0, 1fr) 88px 64px;
+    gap: 10px 8px;
+  }
+
+  .add-course .field-name {
+    grid-column: span 2;
+  }
+
+  .planner {
+    grid-template-columns: 1fr;
+  }
+
+  .course-pool {
+    position: static;
+    max-height: none;
+  }
+
+  .course-pool .card-list {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .semesters {
+    grid-template-columns: 1fr;
+  }
+}

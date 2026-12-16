@@ -1,0 +1,186 @@
+{
+  "note": "official은 학부 교과목 설명에 적힌 선수 지식이고, suggested는 과목 내용을 보고 정한 권장 순서입니다.",
+  "source": "https://cse.snu.ac.kr/ko/academics/undergraduate/courses",
+  "edges": [
+    {
+      "from": "M1522.000900",
+      "to": "M1522.001800",
+      "type": "official",
+      "evidence": "선수과목으로는 자료구조, 운영체제가 요구된다."
+    },
+    {
+      "from": "4190.307",
+      "to": "M1522.001800",
+      "type": "official",
+      "evidence": "선수과목으로는 자료구조, 운영체제가 요구된다."
+    },
+    {
+      "from": "4190.310",
+      "to": "4190.409",
+      "type": "official",
+      "evidence": "선수 과목으로는 프로그래밍어론, 컴퓨터시스템 개론이 요구된다."
+    },
+    {
+      "from": "M1522.002100",
+      "to": "4190.411",
+      "type": "official",
+      "evidence": "OSI 프로토콜, 데이타 통신 기본 개념에 대한 이해가 사전에 요구된다."
+    },
+    {
+      "from": "4190.307",
+      "to": "4190.415",
+      "type": "official",
+      "evidence": "운영체제, 컴퓨터 네트워크에 대한 기초 지식이 요구된다."
+    },
+    {
+      "from": "4190.411",
+      "to": "4190.415",
+      "type": "official",
+      "evidence": "운영체제, 컴퓨터 네트워크에 대한 기초 지식이 요구된다."
+    },
+    {
+      "from": "4190.206A",
+      "to": "4190.309A",
+      "type": "official",
+      "evidence": "전기전자회로 및 논리설계의 이론 지식에 기초하여"
+    },
+    {
+      "from": "M1522.000700",
+      "to": "4190.309A",
+      "type": "official",
+      "evidence": "전기전자회로 및 논리설계의 이론 지식에 기초하여"
+    },
+    {
+      "from": "M1522.000200",
+      "to": "M1522.000300",
+      "type": "official",
+      "evidence": "창의적통합설계 1의 연속 강의"
+    },
+    {
+      "from": "4190.103A",
+      "to": "M1522.000600",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000600",
+      "to": "M1522.000900",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000700",
+      "to": "4190.308",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000600",
+      "to": "M1522.000800",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.308",
+      "to": "M1522.000800",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000900",
+      "to": "4190.407",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.101",
+      "to": "4190.407",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000800",
+      "to": "4190.307",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.101",
+      "to": "4190.306",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.210",
+      "to": "4190.310",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000800",
+      "to": "4190.409",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000600",
+      "to": "M1522.002400",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.002400",
+      "to": "4190.402",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000600",
+      "to": "4190.313",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000900",
+      "to": "M1522.001400",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000900",
+      "to": "4190.408",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000900",
+      "to": "4190.410",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.308",
+      "to": "4190.303C",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.000800",
+      "to": "4190.414A",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "4190.408",
+      "to": "4190.428",
+      "type": "suggested",
+      "evidence": ""
+    },
+    {
+      "from": "M1522.002100",
+      "to": "M1522.002300",
+      "type": "suggested",
+      "evidence": ""
+    }
+  ]
+}

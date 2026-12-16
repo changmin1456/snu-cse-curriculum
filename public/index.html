@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>커리큘럼 관리 | 서울대 컴퓨터공학부 21학번</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>커리큘럼 관리</h1>
+      <p>서울대학교 컴퓨터공학부 21학번 기준</p>
+    </div>
+  </header>
+
+  <dl id="overview" class="overview card" aria-label="이수 현황" hidden></dl>
+
+  <nav class="tabs" role="tablist" aria-label="기능">
+    <button role="tab" id="tab-transcript" data-tab="transcript" aria-controls="panel-transcript">이수 과목</button>
+    <button role="tab" id="tab-graduation" data-tab="graduation" aria-controls="panel-graduation">졸업 요건</button>
+    <button role="tab" id="tab-graph" data-tab="graph" aria-controls="panel-graph">선수 관계</button>
+    <button role="tab" id="tab-planner" data-tab="planner" aria-controls="panel-planner">수강 설계</button>
+    <button role="tab" id="tab-recommend" data-tab="recommend" aria-controls="panel-recommend">AI 추천</button>
+  </nav>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <main>
+    <section id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript">
+      <div class="section-title with-actions">
+        <div>
+          <h2>이수 과목</h2>
+          <p>입력한 내용은 이 브라우저에만 저장됩니다.</p>
+        </div>
+
+        <div id="register-actions" class="actions" hidden>
+          <button type="button" data-action="upload">성적표 올리기</button>
+          <button type="button" class="primary" data-action="add" aria-controls="add-course">직접 추가</button>
+        </div>
+      </div>
+
+      <input id="transcript-file" type="file" accept="application/pdf,.pdf" aria-label="성적표 PDF" hidden>
+      <p id="upload-status" class="upload-status" role="status"></p>
+
+      <form id="add-course" class="add-course card" hidden>
+        <label class="field-name">
+          과목명
+          <input id="new-name" list="course-names" required maxlength="100" autocomplete="off">
+        </label>
+        <datalist id="course-names"></datalist>
+
+        <label>
+          학점
+          <input id="new-credits" type="number" min="0" max="20" step="0.5" value="3" required>
+        </label>
+
+        <label>
+          이수 구분
+          <select id="new-category"></select>
+        </label>
+
+        <label>
+          성적
+          <select id="new-grade"></select>
+        </label>
+
+        <button class="primary">추가</button>
+      </form>
+
+      <div id="course-list" class="course-list card">
+        <div id="empty-guide" class="empty-guide">
+          <h3>이수한 과목을 등록해 주세요</h3>
+          <p>등록하면 남은 졸업 요건을 바로 계산합니다.<br>성적표 PDF를 여기로 끌어다 놓아도 됩니다.</p>
+
+          <div class="actions">
+            <button type="button" class="primary" data-action="upload">성적표 올리기</button>
+            <button type="button" data-action="add" aria-controls="add-course">직접 추가</button>
+          </div>
+
+          <small>PDF, 10MB 이하. 파일은 서버에 저장하지 않습니다.</small>
+        </div>
+
+        <div id="course-table" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>과목</th>
+                <th>학점</th>
+                <th>이수 구분</th>
+                <th>성적</th>
+                <th>외국어 강의</th>
+                <th><span class="visually-hidden">삭제</span></th>
+              </tr>
+            </thead>
+            <tbody id="completed-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="list-footer" class="list-footer" hidden>
+        <span id="course-count"></span>
+        <button id="clear-all" class="text-button" type="button">모두 지우기</button>
+      </div>
+
+      <dialog id="clear-dialog" aria-labelledby="clear-title">
+        <form method="dialog">
+          <h3 id="clear-title">이수 과목을 모두 지울까요?</h3>
+          <p>지운 과목은 되돌릴 수 없습니다. 수강 계획은 그대로 남습니다.</p>
+
+          <div class="actions">
+            <button value="cancel" autofocus>취소</button>
+            <button value="delete" class="danger">모두 지우기</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+
+    <section id="panel-graduation" role="tabpanel" aria-labelledby="tab-graduation" hidden>
+      <div class="section-title with-actions">
+        <div>
+          <h2>졸업 요건</h2>
+          <p>지금까지 이수한 과목으로 계산합니다.</p>
+        </div>
+
+        <select id="track" aria-label="전공 형태"></select>
+      </div>
+
+      <div id="graduation-result"></div>
+
+      <aside class="notices card">
+        <h3>확인하세요</h3>
+        <ul id="notices"></ul>
+        <p id="sources"></p>
+      </aside>
+    </section>
+
+    <section id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" hidden>
+      <div class="section-title">
+        <h2>선수 관계</h2>
+        <p>과목을 누르면 먼저 들을 과목과 이어지는 과목을 보여 줍니다.</p>
+      </div>
+
+      <ul class="legend">
+        <li><span class="line official"></span> 학부 교과목 설명에 나온 선수 지식</li>
+        <li><span class="line suggested"></span> 권장 순서 (공식 아님)</li>
+        <li><span class="box done"></span> 이수</li>
+        <li><span class="box planned"></span> 계획</li>
+        <li class="legend-toggle"><label><input id="show-suggested" type="checkbox" checked> 권장 순서도 보기</label></li>
+      </ul>
+
+      <div id="graph" class="graph"></div>
+      <div id="graph-detail" class="graph-detail card" aria-live="polite">과목을 선택하세요.</div>
+
+      <div class="unlinked">
+        <h3>선수 관계가 표시되지 않은 과목</h3>
+        <div id="unlinked-courses" class="chip-list"></div>
+      </div>
+    </section>
+
+    <section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
+      <div class="section-title">
+        <h2>수강 설계</h2>
+        <p>과목을 학기로 끌어다 놓으세요. 과목을 누른 뒤 학기의 '여기에 넣기'를 눌러도 됩니다.</p>
+      </div>
+
+      <section id="mission" class="mission card" aria-labelledby="mission-title">
+        <div class="mission-head">
+          <div>
+            <p class="mission-project">졸업까지 한 턴</p>
+            <h3 id="mission-title">졸업 미션</h3>
+          </div>
+          <strong id="mission-result"></strong>
+        </div>
+        <p id="mission-description"></p>
+
+        <div id="mission-credits" class="mission-credits"></div>
+
+        <div class="mission-start">
+          <details id="mission-completed">
+            <summary></summary>
+            <ul class="course-names"></ul>
+          </details>
+          <ul class="mission-legend">
+            <li><span class="box done"></span> 실제 이수</li>
+            <li><span class="box planned"></span> 예정</li>
+          </ul>
+        </div>
+
+        <div id="mission-remaining" hidden>
+          <h4>남은 미션</h4>
+          <div id="mission-list" class="mission-list"></div>
+        </div>
+
+        <div id="mission-unknown" class="mission-unknown" hidden>
+          <span class="badge check">확인 필요</span>
+          <ul id="mission-unknown-list"></ul>
+          <p>수강 계획만으로는 판단할 수 없습니다.</p>
+        </div>
+      </section>
+
+      <div class="planner">
+        <div class="course-pool" data-drop="pool">
+          <label>
+            과목 찾기
+            <input id="pool-search" type="search" placeholder="과목명">
+          </label>
+          <details class="custom-course">
+            <summary>교양·기타 과목 만들기</summary>
+            <form id="custom-form">
+              <label>
+                과목명
+                <input id="custom-name" list="general-names" required maxlength="100" autocomplete="off">
+              </label>
+              <datalist id="general-names"></datalist>
+              <label>
+                학점
+                <input id="custom-credits" type="number" min="0" max="20" step="0.5" value="3" required>
+              </label>
+              <label>
+                이수 구분
+                <select id="custom-category"></select>
+              </label>
+              <button>목록에 추가</button>
+            </form>
+          </details>
+          <div id="pool-list" class="card-list"></div>
+        </div>
+
+        <div>
+          <div class="planner-tools">
+            <label>
+              남은 학기 시작
+              <select id="start-semester"></select>
+            </label>
+            <label>
+              학기당 최대 학점
+              <input id="max-credits" type="number" min="1" max="30">
+            </label>
+            <button id="add-year" type="button">학년 추가</button>
+          </div>
+          <div id="semesters" class="semesters"></div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>졸업 시뮬레이션</h2>
+        <p>이수 과목에 위 계획을 더한 세부 결과입니다. 예정 과목은 모두 통과한다고 가정하고, 생명존중 교육과 졸업논문은 '졸업 요건'에서 체크한 대로 계산합니다.</p>
+      </div>
+      <div id="simulation-result"></div>
+
+      <div class="mission-bar">
+        <strong id="mission-status"></strong>
+        <span id="planner-message" role="status"></span>
+      </div>
+    </section>
+
+    <section id="panel-recommend" role="tabpanel" aria-labelledby="tab-recommend" hidden>
+      <div class="section-title">
+        <h2>AI 과목 추천</h2>
+        <p>희망 직무와 이수한 과목 이름만 AI에 보냅니다. 성적은 보내지 않습니다.</p>
+      </div>
+
+      <form id="recommend-form" class="recommend-form">
+        <label>
+          희망 직무
+          <input id="job" list="job-names" required maxlength="100" placeholder="예: 백엔드 개발자" autocomplete="off">
+        </label>
+        <datalist id="job-names"></datalist>
+        <button id="recommend-button" class="primary">추천받기</button>
+      </form>
+
+      <div id="recommend-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <a href="/course-archive" rel="nofollow" tabindex="-1" aria-hidden="true" hidden>전체 과목 자료</a>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
