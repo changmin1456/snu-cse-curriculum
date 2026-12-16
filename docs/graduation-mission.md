@@ -22,9 +22,9 @@
 
 | 함수 | 위치 | 쓰는 이유 |
 | --- | --- | --- |
-| `evaluate` | `app/services/graduation.py` | 졸업 요건 계산. 이수 과목만 넣어도, 예정 과목을 더해 넣어도 같은 기준으로 계산한다. |
-| `get_prerequisites`, `courses_by_code` | `app/catalog.py` | 선수 관계와 과목 데이터를 읽는다. |
-| `completedCodes`, `getCourse`, `simulationRequest` | `public/js/state.js` | 이수 과목을 카드에서 빼고, 계획을 서버 요청으로 바꾼다. |
+| `evaluate` | `backend/app/services/graduation.py` | 졸업 요건 계산. 이수 과목만 넣어도, 예정 과목을 더해 넣어도 같은 기준으로 계산한다. |
+| `get_prerequisites`, `courses_by_code` | `backend/app/catalog.py` | 선수 관계와 과목 데이터를 읽는다. |
+| `getCompletedCodes`, `getCourse`, `createSimulationRequest` | `frontend/src/lib/record.js` | 이수 과목을 카드에서 빼고, 계획을 서버 요청으로 바꾼다. |
 
 기존 `simulate`와 `_check_plan`은 아래 `evaluate_plan`과 `check_placements`로 옮겨 확장합니다.
 
